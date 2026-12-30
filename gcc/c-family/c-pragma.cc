@@ -1405,6 +1405,9 @@ handle_pragma_message (cpp_reader *)
   if (pragma_lex (&x, &loc) != CPP_EOF)
     warning_at (loc, OPT_Wpragmas, "junk at end of %<#pragma message%>");
 
+  if (TREE_CODE (message) != STRING_CST)
+    return;
+
   if (TREE_STRING_LENGTH (message) > 1)
     inform (input_location, "%<#pragma message: %s%>",
 	    TREE_STRING_POINTER (message));
